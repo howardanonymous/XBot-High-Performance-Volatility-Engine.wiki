@@ -1,26 +1,19 @@
-graph TD
-    subgraph "Data Source"
-        Binance[Binance API]
-    end
+# XBot: High-Performance Volatility Engine
+**A Systematic Multi-Asset Monitoring System Optimized with Cython.**
 
-    subgraph "Computational Core (Cython/C++)"
-        Core_Calc[Fast Indicator Engine]
-        RV[Realized Volatility]
-        VRP[Vol Risk Premium]
-        Z_Score[Vol Z-Score]
-    end
+XBot is a production-ready quantitative engine designed for real-time Volatility Risk Premium (VRP) analysis. By leveraging **Cython (C++ extensions)**, the system bypasses Python's GIL to provide low-latency computational power for multi-asset monitoring.
 
-    subgraph "Execution & Alerting"
-        Strategy[8R Strategy Engine]
-        TG_Bot[Telegram Service]
-    end
+## 🏗️ System Architecture
+![XBot Architecture](https://YOUR_IMAGE_LINK_HERE) 
+*(註：這裡請替換成你上傳到 GitHub assets 資料夾的圖片連結)*
 
-    Binance --> Core_Calc
-    Core_Calc --> RV
-    Core_Calc --> VRP
-    Core_Calc --> Z_Score
-    RV --> Strategy
-    VRP --> Strategy
-    Z_Score --> Strategy
-    Strategy --> TG_Bot
-    TG_Bot --> Trader((Trader))
+## 🚀 Technical Highlights
+- **Computational Core**: C++ optimized calculation of Realized Volatility (RV) and Vol Z-Score using Cython memoryviews.
+- **Algorithm Efficiency**: Implemented **O(1) complexity** rolling window logic to ensure constant processing time regardless of historical data depth.
+- **Strategy Logic**: Automated identification of mispriced option premiums based on the **VRP (IV - RV)** spread.
+- **Reliability**: Multi-threaded execution with error-handling for 24/7 Binance market data ingestion.
+
+## 🛠️ Tech Stack
+- **Languages**: Python, Cython (C++)
+- **Data Science**: NumPy, Pandas
+- **APIs**: Binance REST API, Telegram Bot API
